@@ -1,16 +1,81 @@
-# React + Vite
+ # 📚 My React Book Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and responsive book-list application built with React. Users can explore books, view book details, add books to their Read List, and save books to their Wishlist.
 
-Currently, two official plugins are available:
+## 🌐 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[View Live Website](https://monumental-douhua-ac9a6d.netlify.app/)
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Browse books collection
+- View detailed information about books
+- Add books to Read List
+- Add books to Wishlist
+- Prevent duplicate books from being added
+- Responsive design for mobile and desktop
+- Interactive toast notifications
+- React Router navigation
 
-## Expanding the ESLint configuration
+## 🛠️ Technologies Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React.js
+- React Router
+- JavaScript (ES6+)
+- Tailwind CSS
+- React Toastify
+- Vite
+
+## 📦 Dependencies
+
+- `react`
+- `react-router`
+- `react-toastify`
+- `tailwindcss`
+
+## 🚀 Getting Started
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
+cd your-project-folder
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
+
+```bash
+npm run dev
+```
+
+## 📁 Project Purpose
+
+This project was created to practice React fundamentals, including:
+
+- Components
+- Props
+- State management with `useState`
+- Context API with `useContext`
+- React Router
+- Event handling
+- Array methods (`map`, `find`, `some`)
+- Conditional rendering
+
+## 👨‍💻 Author
+
+**Mehedi Hasan**
+
+---
+
+⭐ If you like this project, feel free to explore it!
