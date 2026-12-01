@@ -1,7 +1,11 @@
-import React from 'react'
+import  { useContext } from 'react'
+import { BookContext } from '../../BookContext';
 
 export const Wishlist = () => {
+  const { addedToWishlist } = useContext(BookContext);
   return (
-    <div>Wishlist</div>
+    <div>
+
+    </div>
   )
 }

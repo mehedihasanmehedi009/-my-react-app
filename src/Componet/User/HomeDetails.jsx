@@ -1,13 +1,12 @@
- import React, { useState } from "react";
+ 
+import { useContext } from "react";
 import { useLoaderData, useNavigate } from "react-router";
+import { BookContext } from "../../BookContext";
 
 export const HomeDetails = () => {
   const book = useLoaderData();
   const navigate = useNavigate();
-
-  const [addedToRead, setAddedToRead] = useState(false);
-  const [addedToWishlist, setAddedToWishlist] = useState(false);
- 
+  const { handleAddToRead, handleAddToWishlist, addedToRead, addedToWishlist } =useContext(BookContext);
 
   const {
     bookName,
@@ -21,7 +20,18 @@ export const HomeDetails = () => {
     publisher,
     yearOfPublishing,
   } = book;
-
+ 
+  //  const handleAddToRead = (currentBook) => {
+  //   const  isAlreadyAdded = addedToRead.find((book) => book.bookId === currentBook.bookId);
+  //   if(isAlreadyAdded) {
+  //     alert("This book is already added to your Read list.");
+  //     return;
+  //   }
+  //   else {
+  //     setAddedToRead([...addedToRead, currentBook]);
+  //  }
+  // }
+ 
   return (
     <section className="max-w-5xl mx-auto my-6 px-4 sm:px-6 py-8 bg-white text-slate-900 rounded-2xl">
       <button
@@ -101,29 +111,35 @@ export const HomeDetails = () => {
 
           {/* Read & Wishlist Buttons */}
           <div className="mt-7 flex flex-wrap items-center gap-3.5">
-            <button
-              type="button"
-              onClick={() => setAddedToRead((prev) => !prev)}
-              className={`px-6 py-3 rounded-lg text-sm font-semibold border transition-colors cursor-pointer ${
-                addedToRead
-                  ? "bg-[#3730a3] text-white border-[#3730a3]"
-                  : "bg-white text-[#131313] border-slate-300 hover:bg-slate-50"
-              }`}
-            >
-              {addedToRead ? "Read ✓" : "Read"}
-            </button>
+            {/* Read Button */}
+<button
+  type="button"
+  onClick={() => handleAddToRead(book)}
+  className={`px-6 py-3 rounded-lg text-sm font-semibold border transition-colors cursor-pointer ${
+    addedToRead.some((item) => item.bookId === book.bookId)
+      ? "bg-[#3730a3] text-white border-[#3730a3]"
+      : "bg-white text-[#131313] border-slate-300 hover:bg-slate-50"
+  }`}
+>
+  {addedToRead.some((item) => item.bookId === book.bookId)
+    ? "Read ✓"
+    : "Read"}
+</button>
 
-            <button
-              type="button"
-              onClick={() => setAddedToWishlist((prev) => !prev)}
-              className={`px-6 py-3 rounded-lg text-sm font-semibold text-white transition-opacity cursor-pointer ${
-                addedToWishlist
-                  ? "bg-[#3730a3] hover:opacity-90"
-                  : "bg-[#ec268f] hover:opacity-90"
-              }`}
-            >
-              {addedToWishlist ? "Wishlist ✓" : "Wishlist"}
-            </button>
+{/* Wishlist Button */}
+<button
+  type="button"
+  onClick={() => handleAddToWishlist(book)}
+  className={`px-6 py-3 rounded-lg text-sm font-semibold text-white transition-opacity cursor-pointer ${
+    addedToWishlist.some((item) => item.bookId === book.bookId)
+      ? "bg-[#3730a3]"
+      : "bg-[#ec268f] hover:opacity-90"
+  }`}
+>
+  {addedToWishlist.some((item) => item.bookId === book.bookId)
+    ? "Wishlist ✓"
+    : "Wishlist"}
+</button>
           </div>
         </div>
       </div>
