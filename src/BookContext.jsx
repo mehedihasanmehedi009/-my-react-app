@@ -5,6 +5,7 @@ export const BookContext = createContext();
 function BookProvider({children}) {
     const [addedToRead, setAddedToRead] = useState([]);
   const [addedToWishlist, setAddedToWishlist] = useState([]);
+  
  const handleAddToRead = (currentBook) => {
     const isAlreadyAdded = addedToRead.find(
       (book) => book.bookId === currentBook.bookId
